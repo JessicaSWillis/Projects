@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Unit 2 Graded Exercise 2
+      Author: Jessica Amaya
+      Date:   12/19/2024
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Unit 2 Graded Exercise 2</title>
+</head>
+<body>
+   <header>
+      <h1>Jessica Amaya, Even Numbers</h1>
+   </header>
+
+   <article>
+      <h2>Even Numbers between 1 and 101:</h2>
+      <ul id="evenNumbersList">
+         <!-- List of even numbers will appear here -->
+      </ul>
+   </article>
+
+   <script>
+      // JavaScript to print even numbers between 1 and 101 using a while loop
+      var num = 2; // Start with the first even number (2)
+      var listElement = document.getElementById("evenNumbersList"); // Get the list element
+
+      // While loop to print even numbers from 2 to 100
+      while (num <= 100) {
+         // Create a new list item for each even number
+         var listItem = document.createElement("li");
+         listItem.textContent = num; // Set the text of the list item to the current number
+         listElement.appendChild(listItem); // Append the list item to the unordered list
+         
+         num += 2; // Increment by 2 to get the next even number
+      }
+   </script>
+</body>
+</html>

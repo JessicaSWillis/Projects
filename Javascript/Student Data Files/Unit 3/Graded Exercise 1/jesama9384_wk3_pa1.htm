@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--
+        Assignment: Unit 3 Graded Exercise 1
+        Name: Jessica Amaya
+        Date: 1/11/25
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Graded Exercise 1</title>
+</head>
+<body>
+    <h1>Jessica Amaya, JackhammerMan Exercise</h1>
+    <img id="imgJackhammer" src="jackhammer0.gif" width="113" height="100" 
+        alt="Image of a man with a jackhammer."/>
+
+    <script>
+        var jackhammers = ["jackhammer0.gif", "jackhammer1.gif", "jackhammer2.gif", "jackhammer3.gif",
+            "jackhammer4.gif", "jackhammer5.gif", "jackhammer6.gif", "jackhammer7.gif", 
+            "jackhammer8.gif", "jackhammer9.gif", "jackhammer10.gif"];
+        
+        var curJackhammer = 0;
+
+        function bounce() {
+            curJackhammer = (curJackhammer === 10) ? 0 : ++curJackhammer;
+            var imgHolder = document.getElementById("imgJackhammer");
+            imgHolder.src = jackhammers[curJackhammer];
+        }
+
+        // Start animation as soon as the page loads
+        setInterval(bounce, 90);
+    </script>
+</body>
+</html>

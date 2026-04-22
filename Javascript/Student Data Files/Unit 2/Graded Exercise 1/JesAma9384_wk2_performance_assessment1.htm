@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!--
+      Week 2 Performance Assessment 1
+      Author: Jessica Amaya
+      Date:   12/19/2024
+   -->
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Week 2 Performance Assessment 1</title>
+</head>
+<body>
+   <header>
+      <h1>Jessica Amaya, Calculate Shipping and Handling</h1>
+   </header>
+
+   <article>
+      <form>
+         <!-- Label for purchase price input -->
+         <label for="purchasePrice">Enter Purchase Price: $</label>
+         <input type="number" id="purchasePrice" step="0.01" />
+         <br><br>
+         
+         <!-- Button to calculate shipping & handling -->
+         <button type="button" onclick="calculateShipping()">Get Shipping & Handling Fee</button>
+      </form>
+   </article>
+
+   <script>
+      // Function to calculate the shipping & handling fee
+      function calculateShipping() {
+         // Get the purchase price entered by the user
+         var price = parseFloat(document.getElementById("purchasePrice").value);
+
+         // Check if the price is a valid number
+         if (isNaN(price) || price <= 0) {
+            alert("Please enter a valid purchase price.");
+            return; // Exit the function if input is invalid
+         }
+
+         // Define the shipping & handling fee based on the price
+         var shippingFee;
+         if (price <= 25) {
+            shippingFee = 1.50; // Fee for orders of $25 or less
+         } else {
+            shippingFee = price * 0.10; // 10% of the purchase price for orders over $25
+         }
+
+         // Calculate the order total
+         var orderTotal = price + shippingFee;
+
+         // Display the order total in an alert box
+         alert("The order total is: $" + orderTotal.toFixed(2));
+      }
+   </script>
+</body>
+</html>

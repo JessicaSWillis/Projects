@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Exam PE</title>
+    <!-- Final Exam PE - Jessica Amaya - 01/24/2025 -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        header {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>Jessica Amaya, Trip Stats Calculator</header>
+    <form id="tripForm">
+        <label for="tripName">Trip Name:</label>
+        <input type="text" id="tripName" required>
+
+        <label for="startMileage">Starting Mileage:</label>
+        <input type="text" id="startMileage" required>
+
+        <label for="endMileage">Ending Mileage:</label>
+        <input type="text" id="endMileage" required>
+
+        <label for="gallonsUsed">Gallons of Gas Used:</label>
+        <input type="text" id="gallonsUsed" required>
+
+        <button type="button" onclick="calculateTripSummary()">Get Trip Summary</button>
+    </form>
+
+    <script>
+        // Final Exam PE - Jessica amaya - 01/24/2025
+        function calculateTripSummary() {
+            // Gather input values
+            const tripName = document.getElementById('tripName').value;
+            const startMileage = parseFloat(document.getElementById('startMileage').value);
+            const endMileage = parseFloat(document.getElementById('endMileage').value);
+            const gallonsUsed = parseFloat(document.getElementById('gallonsUsed').value);
+
+            // Validate input
+            if (isNaN(startMileage) || isNaN(endMileage) || isNaN(gallonsUsed) || startMileage >= endMileage || gallonsUsed <= 0) {
+                alert('Please enter valid input values.');
+                return;
+            }
+
+            // Calculate trip data
+            const totalMiles = endMileage - startMileage;
+            const mileage = (totalMiles / gallonsUsed).toFixed(1);
+
+            // Create trip summary object
+            const tripSummary = {
+                "Trip Name": tripName,
+                "Total Miles Traveled": totalMiles,
+                "Total Gallons of Gas Consumed": gallonsUsed,
+                "Mileage (MPG)": mileage
+            };
+
+            // Save trip summary object to localStorage
+            localStorage.setItem('tripSummary', JSON.stringify(tripSummary));
+
+            // Redirect to summary page
+            window.location.href = 'summary.html';
+        }
+    </script>
+</body>
+</html>

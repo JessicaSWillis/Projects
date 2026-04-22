@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midterm PE</title>
+    <!-- Assignment: Midterm PE | Name: Jessica Amaya | Date: January 10, 2025 -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Name, Target Heart Rate</h1>
+    </header>
+    <main>
+        <label for="age">Your Age:</label>
+        <input type="number" id="age" name="age" min="1" max="120" placeholder="Enter your age">
+        <button onclick="calculateTargetHeartRate()">Calculate Target Heart Rate</button>
+        <div id="result">Target Heart Rate: </div>
+    </main>
+
+    <script>
+        function calculateTargetHeartRate() {
+            // Get the user's age from the input
+            const age = document.getElementById('age').value;
+
+            // Ensure age is valid
+            if (!age || age < 1 || age > 120) {
+                alert('Please enter a valid age between 1 and 120.');
+                return;
+            }
+
+            // Calculate maximum heart rate (maxHR)
+            const maxHR = 220 - age;
+
+            // Calculate minimum and maximum target heart rate (minTHR and maxTHR)
+            const minTHR = Math.floor(maxHR * 0.5);
+            const maxTHR = Math.floor(maxHR * 0.85);
+
+            // Display the result
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = `Target Heart Rate: ${minTHR} to ${maxTHR} beats per minute.`;
+        }
+    </script>
+</body>
+</html>

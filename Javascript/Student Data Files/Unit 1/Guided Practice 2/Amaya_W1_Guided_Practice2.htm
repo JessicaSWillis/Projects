@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!--
+		SDC355 Unti 1, Guided Practice 2
+		Author: Jessica Amaya
+		Date: 12/13/2024
+	-->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, inital-scale=1.0">
+	<title>Unti 1 Guided Practice 2</title>
+	<link rel="stylesheet" href="styles.css" />
+	<script src="modernizr.custom.05819.js"></script>
+</head>
+
+<body>
+	<header>
+		<h1>
+			Jessica Amaya, Guided Practice 2
+		</h1>
+	</header>
+	
+	<article>
+		<h2>Shipping Address</h2>
+		<form>
+			<fieldset id="addroptions">
+				<legend><span>Choose an Address</span></legend>
+				<label for="homeoption" id="homeaddr">
+					<span>Home</span><br/>
+					1 Main St.<br />
+					Sicillia, MA 02103
+					<input type="radio" id="homeoption" name="shippingaddr"
+						onclick="document.getElementById('streetinput').value = '1 Main St.';
+						document.getElementById('cityinput').value = 'Sicilia';
+						document.getElementById('stateinput').value = 'MA';
+						document.getElementById('zipinput').value = '02103';"/>
+				</label>
+				<label for="workoption" id="workaddr">
+					<span>Work</span><br/>
+					15 Columbine ln.<br />
+					Crab City, MA 02104
+					<input type="radio" id="workoption" name="shippingaddr"
+						onclick="document.getElementById('streetinput').value = '15 Columbine ln.';
+						document.getElementById('cityinput').value = 'Crab City';
+						document.getElementById('stateinput').value = 'MA';
+						document.getElementById('zipinput').value = '02104';"/>
+				</label>
+			</fieldset>
+			<fieldset id="contactinfo">
+				<label for="streetinput">
+					Street Address
+					<input type="text" id="streetinput" />
+				</label>
+				<label for="cityinput">
+					City
+					<input type="text" id="cityinput" />
+				</label>
+				<label for="stateinput">
+					State
+					<input type="text" id="stateinput" />
+				</label>
+				<label for="zipinput">
+					Zip
+					<input type="text" id="zipinput" />
+				</label>
+			</fieldset>
+		</form>
+	</article>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--
+        Assignment: Unit 3 Graded Exercise 2
+        Name: Jessica Amaya
+        Date: January 11, 2025
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessica Amaya Unit 3 Graded Exercise 2</title>
+    <script>
+        "use strict";
+
+        // Function to open Addition Table
+        function additionTable() {
+            const tableWin = openMathTableWindow("Addition Table");
+            tableWin.document.write("<h1>Your Name, Addition Table</h1>");
+            generateTableContent(tableWin, (i, j) => i + j);
+        }
+
+        // Function to open Multiplication Table
+        function multiplicationTable() {
+            const tableWin = openMathTableWindow("Multiplication Table");
+            tableWin.document.write("<h1>Your Name, Multiplication Table</h1>");
+            generateTableContent(tableWin, (i, j) => i * j);
+        }
+
+        // Function to create or reuse a Math Table window
+        function openMathTableWindow(header) {
+            const tableWin = window.open("", "MathTableDisplay",
+                "toolbar=no,menubar=no,location=no,scrollbars=yes,resizable=no,width=500,height=400");
+            tableWin.document.open();
+            tableWin.document.write(`<!DOCTYPE html>
+<html>
+<head>
+    <!--
+        Assignment: Unit 3 Graded Exercise 2
+        Name: Your Name
+        Date: January 11, 2025
+    -->
+    <meta charset='utf-8'>
+    <title>Math Table Display</title>
+</head>
+<body>`);
+            tableWin.document.write(`<h1>${header}</h1>`);
+            tableWin.document.write("<table border='1' width='100%'>");
+            return tableWin;
+        }
+
+        // Function to generate table content (rows and columns)
+        function generateTableContent(tableWin, operation) {
+            // Create the top header row
+            tableWin.document.write("<tr><th>&nbsp;</th>");
+            for (let i = 0; i <= 10; i++) {
+                tableWin.document.write(`<th>${i}</th>`);
+            }
+            tableWin.document.write("</tr>");
+
+            // Create the row headers and values
+            for (let i = 0; i <= 10; i++) {
+                tableWin.document.write(`<tr><td>${i}</td>`);
+                for (let j = 0; j <= 10; j++) {
+                    tableWin.document.write(`<td>${operation(i, j)}</td>`);
+                }
+                tableWin.document.write("</tr>");
+            }
+            tableWin.document.write("</table></body></html>");
+            tableWin.document.close();
+            tableWin.focus();
+        }
+    </script>
+</head>
+<body>
+    <h1>Your Name, Math Tables</h1>
+    <button onclick="additionTable()">Addition Table</button>
+    <button onclick="multiplicationTable()">Multiplication Table</button>
+</body>
+</html>

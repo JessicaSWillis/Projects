@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!--
+		SDC355 unit 3, guided practice 3
+		Jessica Amaya
+		1/11/25
+	-->
+	<meta charset = "utf-8" />
+	<meta name="viewport" content="width=device-width, initial-sale=1.0">
+	<title>Unit 3 Guided Practice 3</title>
+</head>
+<body>
+	<h1>Jessica Amaya Guided Practice 3</h1>
+	<img id="imgJackhammer" src="jackhammer0.gif" width="113" height="100" 
+		alt="Image of a man with a jackhammer."/> <br>
+	<button onclick="startBouncing()">Start Bouncing</button>
+	
+	<script>
+		var jackhammers = ["jackhammer0.gif", "jackhammer1.gif", "jackhammer2.gif", "jackhammer3.gif",
+			"jackhammer4.gif", "jackhammer5.gif", "jackhammer6.gif", "jackhammer7.gif", 
+			"jackhammer8.gif", "jackhammer9.gif", "jackhammer10.gif"];
+		
+		var curJackhammer = 0;
+		
+		function bounce() {
+			curJackhammer = (curJackhammer === 10) ? 0 : ++curJackhammer;
+			var imgHolder = document.getElementById("imgJackhammer");
+			imgHolder.src = jackhammers[curJackhammer];
+		}
+		
+		function startBouncing () {
+			setInterval(bounce, 90);
+		}
+	</script>
+</body>
+</html>

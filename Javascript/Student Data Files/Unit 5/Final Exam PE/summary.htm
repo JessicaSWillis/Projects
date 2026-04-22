@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessica Amaya Final Exam PE - Trip Summary</title>
+    <!-- Final Exam PE - Jessica amaya - 01/24/2025 -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        header {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <header>Jessica Amaya, Trip Summary</header>
+    <table>
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody id="summaryTable">
+            <!-- Trip summary data will be inserted here dynamically -->
+        </tbody>
+    </table>
+
+    <script>
+        // Final Exam PE - Jessica amaya - 01/24/2025
+        // Retrieve trip summary from localStorage
+        const tripSummary = JSON.parse(localStorage.getItem('tripSummary'));
+
+        // Check if data exists
+        if (!tripSummary) {
+            alert('No trip summary data found. Please go back and enter trip details.');
+            window.location.href = 'amaya_final_exam_pe.html';
+        } else {
+            // Populate table with trip summary data
+            const summaryTable = document.getElementById('summaryTable');
+            for (const key in tripSummary) {
+                const row = document.createElement('tr');
+
+                const propertyCell = document.createElement('td');
+                propertyCell.textContent = key;
+
+                const valueCell = document.createElement('td');
+                valueCell.textContent = tripSummary[key];
+
+                row.appendChild(propertyCell);
+                row.appendChild(valueCell);
+                summaryTable.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>

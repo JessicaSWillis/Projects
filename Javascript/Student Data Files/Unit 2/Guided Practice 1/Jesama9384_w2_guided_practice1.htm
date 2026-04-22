@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<!--
+		SDC355 unit 2, guided practice 1
+		Author: jessica amaya
+		date: 12/17/2024
+	-->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Unit 2 Guided Practice 1</title>
+	<link rel="stylesheet" href="styles.css" />
+	<script src="modernizr.custome.05819.js"></script>
+</head>
+
+<body>
+	<header>
+		<h1>
+			Jessica Amaya, Guided Practice 1
+		</h1>
+	</header>
+
+	<article>
+		<h2>Lunch selections</h2>
+		<form>
+			<input type="checkbox" id="item1" value="8" />
+			<label for="item1">Fried Chicken ($8.00)</label>
+			<input type="checkbox" id="item2" value="10" />
+			<label for="item2">Fried Halibut ($10.00)</label>
+			<input type="checkbox" id="item3" value="8" />
+			<label for="item3">Hamburger ($8.00)</label>
+			<input type="checkbox" id="item4" value="13" />
+			<label for="item4">Grilled Salmon ($13.00)</label>
+			<input type="checkbox" id="item5" value="6" />
+			<label for="item5">Side Salad ($6.00)</label>
+			<input type="button" value="Submit" id="sButton" ?>
+		</form>
+		<div>
+			<p id="total"></p>
+		</div>
+	</article>
+	<script>
+		//fucntion to add values of selected check boxes and display the total
+		function calcTotal() {
+			var itemTotal = 0;
+			var items = document.getElementsByTagName("input");
+			
+			for (var i = 0; i < 5; i++) {
+				if (items[i].checked){
+					//multiply value by 1 to ensure it is treated as a number not a string
+					itemTotal += (items[i].value * 1);
+				}
+			}
+			
+			document.getElementById("total").innerHTML =
+				"Your order total is $" + itemTotal + ".00"
+		}
+		
+		//add backward compatible event listener to submit button - ensures it will work with older versions of IE
+		var submitButton = document.getElementById("sButton");
+		if (submitButton.addEventListener){
+			submitButton.addEventListener("click", calcTotal, false);
+		}
+		else if (submitButton.attachEvent){
+			submitButton.attachEvent("onclick", calcTotal);
+		}
+	</script>
+</body>
+</html>
